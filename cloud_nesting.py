@@ -52,7 +52,7 @@ function uploadFile(app: adsk.core.Application,
   fileName: string
 ): adsk.core.DataFile
 {
-  let folder = defaultFolder(app, "Design Automation for Fusion");
+  let folder = defaultFolder(app, "Default Project");
 
   adsk.log("uploading file")
   let uploadFuture = folder.uploadFile(fileName)
@@ -388,7 +388,7 @@ run();
 
 script_setup_project = """
 /**
- * Return default hub and create project "Design Automation for Fusion".
+ * Return default hub and create project "Default Project".
   * @returns {object} {"HubID": string, "HubName": string, "ProjectID": string, "ProjectName": string}
  */
 
@@ -425,7 +425,7 @@ function run() {
   if (!activeHub) throw Error("No active hub.");
   adsk.log("HubID: " + activeHub.id);
   adsk.log("HubName: " + activeHub.name);
-  let project = findOrCreateProject(app, "Design Automation for Fusion");
+  let project = findOrCreateProject(app, "Default Project");
   adsk.log("ProjectId: " + project.id);
   adsk.log("ProjectName: " + project.name);
   adsk.log("FolderId: " + project.rootFolder.id);
